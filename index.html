@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Walker Lab 16:9 - Explorador Infinito</title>
+  <link rel="stylesheet" href="CSS/style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="panel">
+      <h1>
+        Infinite Walker 16:9
+        <span class="badge">Loop ZIP</span>
+      </h1>
+
+      <div>
+        <label for="jsonInput">Episodios y Objetos del Camino (JSON):</label>
+        <textarea id="jsonInput">[
+  {
+    "titulo": "DÍA 1: CAMINANDO HASTA ENCONTRAR EL TESORO",
+    "bioma": "cyber",
+    "objetos": [
+      { "icono": "💎", "nombre": "Gema Estelar", "puntos": "+100" },
+      { "icono": "🧪", "nombre": "Poción Rara", "puntos": "+250" },
+      { "icono": "👑", "nombre": "Corona Perdida", "puntos": "+1000" }
+    ]
+  },
+  {
+    "titulo": "DÍA 2: SOBREVIVIENDO EN EL PLANETA ROJO",
+    "bioma": "mars",
+    "objetos": [
+      { "icono": "🔋", "nombre": "Célula Nuclear", "puntos": "+150" },
+      { "icono": "🛸", "nombre": "Pieza OVNI", "puntos": "+500" },
+      { "icono": "🏆", "nombre": "Reliquia Final", "puntos": "+2000" }
+    ]
+  },
+  {
+    "titulo": "DÍA 3: BOSQUE MÁGICO NOCTURNO",
+    "bioma": "forest",
+    "objetos": [
+      { "icono": "🍄", "nombre": "Hongo Brillante", "puntos": "+80" },
+      { "icono": "🗝️", "nombre": "Llave Antigua", "puntos": "+400" },
+      { "icono": "🐉", "nombre": "Huevo de Dragón", "puntos": "+5000" }
+    ]
+  }
+]</textarea>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="channelHandle">Tu Usuario / Marca:</label>
+          <input type="text" id="channelHandle" value="@AstroWalkerTV" />
+        </div>
+        <div>
+          <label for="secondsInput">Duración por Video (seg):</label>
+          <input type="number" id="secondsInput" value="12" min="8" max="25" />
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <div class="progress-header">
+          <span id="batchCounter">Listo para caminar</span>
+          <span id="batchPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="batchProgressBar"></div>
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button class="btn-secondary" id="btnPreview">Vista Previa (Episodio #1)</button>
+        <button class="btn-primary" id="btnStartBatch">Generar y Descargar Lote en ZIP</button>
+      </div>
+    </div>
+
+    <div class="preview-wrapper">
+      <div class="rec-badge hidden" id="recBadge">● GRABANDO CAMINATA</div>
+      <canvas id="walkerCanvas" width="1920" height="1080"></canvas>
+    </div>
+  </div>
+
+  <script src="JS/app.js"></script>
+</body>
+</html>
